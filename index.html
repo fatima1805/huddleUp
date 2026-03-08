@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>HuddleUp — Powered by Gemini</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  
+<div class="phone-frame">
+  <div class="phone-notch"></div>
+  <div class="phone-screen" id="app">
+
+    <!-- SCREEN 1: WELCOME -->
+    <div class="screen active" id="screen-welcome">
+      <div class="welcome-bg">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+        <div class="welcome-content">
+          <div class="w-eyebrow">HuddleUp</div>
+          <h1 class="w-headline">Less scrolling. Less planning.<br>More real moments with real people.</h1>
+          <p class="w-sub">Powered by Gemini AI.</p>
+          <button class="btn-w-cta" onclick="goTo('screen-signup')">Create account</button>
+          <button class="btn-w-login" onclick="goTo('screen-signup')">Already have an account? Log in</button>
+          <p class="w-footer">Powered by Gemini &nbsp;·&nbsp; HuddleHive WIT Hackathon #5</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN 1B: CREATE ACCOUNT -->
+    <div class="screen" id="screen-signup">
+      <div class="signup-bg">
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+        <div class="signup-content">
+          <button class="signup-back" onclick="goTo('screen-welcome')">← Back</button>
+          <div class="w-eyebrow" style="margin-bottom:8px">HuddleUp</div>
+          <h1 class="w-headline" style="font-size:24px;margin-bottom:6px">Create your account</h1>
+          <p class="w-sub" style="margin-bottom:24px">Takes 30 seconds.</p>
+          <input type="text" id="signup-name" class="signup-field" placeholder="Your first name" />
+          <input type="email" id="signup-email" class="signup-field" placeholder="Email address" />
+          <input type="password" id="signup-password" class="signup-field" placeholder="Password" />
+          <button class="btn-w-cta" style="margin-top:20px" onclick="saveSignup()">Create account →</button>
+          <p class="signup-terms">By signing up you agree to our <span style="color:#A78BFA;font-weight:600">Terms</span> and <span style="color:#A78BFA;font-weight:600">Privacy Policy</span></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN 2: NAME & PROFILE -->
+    <div class="screen" id="screen-name">
+      <div class="screen-header">
+        <button class="back-btn-inline" onclick="goTo('screen-signup')">← Back</button>
+        <div class="prog-bar"><div class="prog-fill" style="width:14%"></div></div>
+        <p class="step-lbl">Step 1 of 7 · Basic Info</p>
+      </div>
+      <div class="screen-body center-v">
+        <div class="avatar-wrap">
+          <div class="avatar-circle">😊</div>
+          <span class="avatar-hint">tap to add photo</span>
+        </div>
+        <h2>Where are you based?</h2>
+        <input type="text" id="input-name" class="input-field" placeholder="First name" style="display:none" />
+        <input type="text" id="input-city" class="input-field" placeholder="Your city (e.g. London)" />
+        <button class="btn-primary" onclick="saveName()">Continue →</button>
+      </div>
+    </div>
+
+    <!-- SCREEN 3: PERSONALITY QUIZ -->
+    <div class="screen" id="screen-quiz">
+      <div class="screen-header">
+        <button class="back-btn-inline" onclick="goTo('screen-name')">← Back</button>
+        <div class="prog-bar"><div class="prog-fill" id="quiz-prog" style="width:28%"></div></div>
+        <p class="step-lbl">Step 2 of 7 · Personality Quiz</p>
+      </div>
+      <div class="screen-body">
+        <div class="quiz-counter"><span id="q-num">1</span><span class="q-of">/5</span></div>
+        <h2 class="quiz-q" id="quiz-question"></h2>
+        <div class="quiz-opts" id="quiz-options"></div>
+      </div>
+    </div>
+
+    <!-- SCREEN 4: CONNECTOR TYPE -->
+    <div class="screen" id="screen-result">
+      <div class="screen-header">
+        <button class="back-btn-inline" onclick="goTo('screen-quiz')">← Back</button>
+        <div class="prog-bar"><div class="prog-fill" style="width:42%"></div></div>
+      </div>
+      <div class="screen-body center-v">
+        <p class="result-pre">Your Connector Type is...</p>
+        <div class="result-card">
+          <div class="result-emoji" id="result-emoji">🌱</div>
+          <h1 class="result-type" id="result-type">The Builder</h1>
+          <p class="result-desc" id="result-desc">You seek depth over breadth. You don't need hundreds of connections — you need three brilliant ones. HuddleUp will find your people.</p>
+        </div>
+        <div class="type-chips" id="type-chips"></div>
+        <button class="btn-primary" onclick="goTo('screen-huddlelist')">I love it! Continue →</button>
+      </div>
+    </div>
+
+    <!-- SCREEN 5: HUDDLELIST -->
+    <div class="screen" id="screen-huddlelist">
+      <div class="screen-header">
+        <button class="back-btn-inline" onclick="goTo('screen-result')">← Back</button>
+        <div class="prog-bar"><div class="prog-fill" style="width:56%"></div></div>
+        <p class="step-lbl">Step 3 of 7 · Your HuddleList</p>
+      </div>
+      <div class="screen-body">
+        <h2>What do you want from the people you meet?</h2>
+        <p class="screen-sub">Tap everything that applies. Update anytime.</p>
+        <div class="huddle-grid">
+          <div class="huddle-item" onclick="toggleItem(this)"><span>🚀</span><span>Find a co-founder</span></div>
+          <div class="huddle-item" onclick="toggleItem(this)"><span>🧑‍🏫</span><span>Find a mentor</span></div>
+          <div class="huddle-item" onclick="toggleItem(this)"><span>💡</span><span>Collaborators</span></div>
+          <div class="huddle-item" onclick="toggleItem(this)"><span>☕</span><span>Coffee chats</span></div>
+          <div class="huddle-item" onclick="toggleItem(this)"><span>👯</span><span>Make friends</span></div>
+          <div class="huddle-item" onclick="toggleItem(this)"><span>🏔️</span><span>Activity buddy</span></div>
+          <div class="huddle-item" onclick="toggleItem(this)"><span>🎟️</span><span>Events together</span></div>
+          <div class="huddle-item" onclick="toggleItem(this)"><span>💼</span><span>Job referrals</span></div>
+          <div class="huddle-item" onclick="toggleItem(this)"><span>🔬</span><span>Beta testers</span></div>
+          <div class="huddle-item" onclick="toggleItem(this)"><span>🌍</span><span>Travel companions</span></div>
+          <div class="huddle-item" onclick="toggleItem(this)"><span>🎨</span><span>Creative collab</span></div>
+          <div class="huddle-item" onclick="toggleItem(this)"><span>💬</span><span>Just meet people</span></div>
+        </div>
+        <button class="btn-primary btn-mt" onclick="goTo('screen-cal-sync')">Continue →</button>
+      </div>
+    </div>
+
+    <!-- SCREEN 5B: CALENDAR SYNC -->
+    <div class="screen" id="screen-cal-sync">
+      <div class="screen-header">
+        <button class="back-btn-inline" onclick="goTo('screen-huddlelist')">← Back</button>
+        <div class="prog-bar"><div class="prog-fill" style="width:63%"></div></div>
+        <p class="step-lbl">Step 3b of 7 · Your Availability</p>
+      </div>
+      <div class="screen-body center-v">
+        <div style="font-size:52px;margin-bottom:8px">📅</div>
+        <h2>Sync your calendar</h2>
+        <p class="screen-sub">HuddleUp uses your availability to show you events when you're actually free — and lets connections know when to invite you.</p>
+        <div class="cal-sync-option" onclick="selectCalSync('Google', this)">
+          <div class="cal-sync-opt-icon" style="background:#4285F4">G</div>
+          <div class="cal-sync-opt-info">
+            <div class="cal-sync-opt-name">Google Calendar</div>
+            <div class="cal-sync-opt-sub">Sync your Google availability</div>
+          </div>
+          <div class="cal-sync-opt-check" id="sync-check-Google">○</div>
+        </div>
+        <div class="cal-sync-option" onclick="selectCalSync('Apple', this)" style="margin-top:8px">
+          <div class="cal-sync-opt-icon" style="background:#1C1C1E">🍎</div>
+          <div class="cal-sync-opt-info">
+            <div class="cal-sync-opt-name">Apple Calendar</div>
+            <div class="cal-sync-opt-sub">Sync your iCloud availability</div>
+          </div>
+          <div class="cal-sync-opt-check" id="sync-check-Apple">○</div>
+        </div>
+        <button class="btn-primary btn-mt" onclick="goTo('screen-categories')">Continue →</button>
+        <button class="btn-secondary" onclick="goTo('screen-categories')">Skip for now</button>
+      </div>
+    </div>
+
+    <!-- SCREEN 6: CATEGORIES -->
+    <div class="screen" id="screen-categories">
+      <div class="screen-header">
+        <button class="back-btn-inline" onclick="goTo('screen-cal-sync')">← Back</button>
+        <div class="prog-bar"><div class="prog-fill" style="width:70%"></div></div>
+        <p class="step-lbl">Step 4 of 7 · Your Interests</p>
+      </div>
+      <div class="screen-body">
+        <h2>What are you into?</h2>
+        <p class="screen-sub">Tap a category — we'll go deeper and connect your apps.</p>
+        <div class="cat-grid" id="cat-grid"></div>
+        <button class="btn-primary btn-mt" onclick="goTo('screen-platforms')">Done → Connect my apps</button>
+      </div>
+    </div>
+
+    <!-- SCREEN 6B: CATEGORY DRILL-DOWN -->
+    <div class="screen" id="screen-cat-detail">
+      <div class="screen-header">
+        <button class="back-btn-inline" onclick="goTo('screen-categories')">← Back to categories</button>
+        <p class="step-lbl" id="cat-step-lbl"></p>
+      </div>
+      <div class="screen-body">
+        <div class="cat-detail-hdr">
+          <span id="cat-detail-icon" class="cat-big-icon">🎵</span>
+          <div>
+            <h2 id="cat-detail-title">Music</h2>
+            <p class="screen-sub" id="cat-detail-sub">What kind of music are you into?</p>
+          </div>
+        </div>
+        <div class="tag-cloud" id="cat-tags"></div>
+        <div class="plat-section">
+          <p class="plat-label" id="platform-label">Connect your music apps</p>
+          <div class="plat-mini" id="platform-list"></div>
+        </div>
+        <button class="btn-primary btn-mt" onclick="saveCategoryAndReturn()">Save & go back →</button>
+      </div>
+    </div>
+
+    <!-- SCREEN 7: PLATFORMS -->
+    <div class="screen" id="screen-platforms">
+      <div class="screen-header">
+        <button class="back-btn-inline" onclick="goTo('screen-categories')">← Back</button>
+        <div class="prog-bar"><div class="prog-fill" style="width:84%"></div></div>
+        <p class="step-lbl">Step 5 of 7 · Connect Your World</p>
+      </div>
+      <div class="screen-body">
+        <h2>Connect your platforms</h2>
+        <p class="screen-sub">Gemini builds your profile from these. Read-only · Never posts · Disconnect anytime.</p>
+        <div id="platform-connect-list" class="plat-list"></div>
+        <button class="btn-secondary" onclick="goTo('screen-profile-ready')">Skip for now</button>
+        <button class="btn-primary" onclick="goTo('screen-profile-ready')">Build my profile →</button>
+      </div>
+    </div>
+
+    <!-- SCREEN 8: PROFILE READY -->
+    <div class="screen" id="screen-profile-ready">
+      <div class="screen-header-plain">
+        <button class="back-btn-inline" onclick="goTo('screen-platforms')">← Back</button>
+      </div>
+      <div class="screen-body center-v">
+        <div class="ready-big">✨</div>
+        <h1 class="ready-h">You're ready,<br><span id="ready-name">Zara</span>!</h1>
+        <div class="ready-card">
+          <div class="rc-row"><span class="rc-lbl">Connector Type</span><span class="rc-val" id="rc-type">🌱 The Builder</span></div>
+          <div class="rc-row"><span class="rc-lbl">Top Interests</span><span class="rc-val">AI · Music · Food · Art</span></div>
+          <div class="rc-row"><span class="rc-lbl">HuddleList Goals</span><span class="rc-val">Mentor · Collaborators · Friends</span></div>
+          <div class="rc-row"><span class="rc-lbl">Events near you</span><span class="rc-val rc-green">8 this week ✓</span></div>
+          <div class="rc-row"><span class="rc-lbl">Connections already here</span><span class="rc-val rc-green">3 found ✓</span></div>
+        </div>
+        <button class="btn-primary btn-xl" onclick="goTo('screen-events')">Show me my events 🎉</button>
+      </div>
+    </div>
+
+    <!-- SCREEN 9: EVENT FEED -->
+    <div class="screen" id="screen-events">
+      <div class="tab-hdr">
+        <div>
+          <div class="tab-logo">HuddleUp</div>
+          <div class="tab-greeting" id="tab-greeting">Hello, Zara 👋</div>
+        </div>
+        <button class="icon-btn" onclick="goTo('screen-quests')">🎯<span class="pts-badge" id="pts-badge">150</span></button>
+      </div>
+      <div class="search-bar-wrap">
+        <input type="text" id="event-search" class="event-search-input" placeholder="🔍  Search events..." oninput="searchEvents(this.value)" />
+      </div>
+      <div class="filter-row" id="filter-bar">
+        <button class="fchip active" onclick="filterEvents(this,'all')">All</button>
+        <button class="fchip" onclick="filterEvents(this,'tech')">💻 Tech</button>
+        <button class="fchip" onclick="filterEvents(this,'music')">🎵 Music</button>
+        <button class="fchip" onclick="filterEvents(this,'food')">🍕 Food</button>
+        <button class="fchip" onclick="filterEvents(this,'art')">🎨 Art</button>
+        <button class="fchip" onclick="filterEvents(this,'sport')">🏃 Sport</button>
+        <button class="fchip" onclick="filterEvents(this,'wellness')">🧘 Wellness</button>
+      </div>
+      <div class="screen-body no-pad">
+        <div class="surprise-strip" onclick="triggerSurprise()">
+          <span class="ss-dice">🎲</span>
+          <div class="ss-txt"><strong>Surprise Me</strong><p>Let Gemini pick something unexpected</p></div>
+          <span class="ss-arr">→</span>
+        </div>
+        <div id="event-list" class="event-list"></div>
+      </div>
+      <div class="bottom-nav">
+        <button class="bnav active" onclick="setTab(this);goTo('screen-events')"><span>🔍</span><span>Discover</span></button>
+        <button class="bnav" onclick="setTab(this);goTo('screen-calendar')"><span>📅</span><span>Calendar</span></button>
+        <button class="bnav" onclick="setTab(this);goTo('screen-debrief')"><span>🧠</span><span>Debrief</span></button>
+        <button class="bnav" onclick="setTab(this);goTo('screen-connections')"><span>👥</span><span>People</span></button>
+      </div>
+    </div>
+
+    <!-- SCREEN 9B: CALENDAR -->
+    <div class="screen" id="screen-calendar">
+      <div class="tab-hdr">
+        <div>
+          <div class="tab-logo">My Calendar</div>
+          <div class="tab-greeting">Your week at a glance</div>
+        </div>
+        <button class="icon-btn" onclick="goTo('screen-event-room')">🔴<span style="font-size:10px;font-weight:700;color:var(--accent2)">LIVE</span></button>
+      </div>
+      <div class="cal-sync-banner" id="cal-sync-banner">
+        <div class="cal-sync-text">
+          <div class="cal-sync-title">📅 Sync your calendar</div>
+          <div class="cal-sync-sub">See your real availability alongside events</div>
+        </div>
+        <div class="cal-sync-btns">
+          <button class="cal-sync-btn cal-sync-google" onclick="syncCalendar('Google', this)">Google</button>
+          <button class="cal-sync-btn cal-sync-apple" onclick="syncCalendar('Apple', this)">Apple</button>
+        </div>
+      </div>
+      <div class="screen-body no-pad">
+        <div class="cal-week-strip" id="cal-week-strip"></div>
+        <div class="cal-body" id="cal-body"></div>
+      </div>
+      <div class="bottom-nav">
+        <button class="bnav" onclick="setTab(this);goTo('screen-events')"><span>🔍</span><span>Discover</span></button>
+        <button class="bnav active" onclick="setTab(this);goTo('screen-calendar')"><span>📅</span><span>Calendar</span></button>
+        <button class="bnav" onclick="setTab(this);goTo('screen-debrief')"><span>🧠</span><span>Debrief</span></button>
+        <button class="bnav" onclick="setTab(this);goTo('screen-connections')"><span>👥</span><span>People</span></button>
+      </div>
+    </div>
+
+    <!-- SCREEN 10: LIVE EVENT ROOM -->
+    <div class="screen" id="screen-event-room">
+      <div class="tab-hdr">
+        <button class="back-btn" onclick="goTo('screen-calendar')">← Calendar</button>
+        <div class="live-pill">🔴 LIVE</div>
+      </div>
+      <div class="room-banner">
+        <div class="rb-icon">🎪</div>
+        <div class="rb-info">
+          <div class="rb-title">HuddleHive WIT Hackathon #5</div>
+          <div class="rb-sub">Accurx · 7 Curtain Rd · Right now</div>
+        </div>
+        <div class="rb-count"><span id="attendee-count">24</span><br><small>here</small></div>
+      </div>
+      <p class="room-hint">Tap <strong>Met them ✅</strong> on anyone you speak to</p>
+      <div class="screen-body no-pad">
+        <div id="attendee-list" class="attendee-list"></div>
+      </div>
+      <div class="bottom-nav">
+        <button class="bnav" onclick="setTab(this);goTo('screen-events')"><span>🔍</span><span>Discover</span></button>
+        <button class="bnav active" onclick="setTab(this);goTo('screen-calendar')"><span>📅</span><span>Calendar</span></button>
+        <button class="bnav" onclick="setTab(this);goTo('screen-debrief')"><span>🧠</span><span>Debrief</span></button>
+        <button class="bnav" onclick="setTab(this);goTo('screen-connections')"><span>👥</span><span>People</span></button>
+      </div>
+    </div>
+
+    <!-- SCREEN 11: HUDDLEDEBRIEF -->
+    <div class="screen" id="screen-debrief">
+      <div class="tab-hdr">
+        <button class="back-btn" onclick="goTo('screen-events')">← Back</button>
+        <div class="gem-pill">✦ Gemini</div>
+      </div>
+      <div class="screen-body">
+
+        <div class="debrief-hdr">
+          <div class="dh-icon">🧠</div>
+          <div>
+            <h2>Your HuddleDebrief</h2>
+            <p class="dh-sub">HuddleHive WIT Hackathon #5 · Today</p>
+          </div>
+        </div>
+        <p class="debrief-intro">You met <strong>4 people</strong> today. Gemini has analysed your connections and is ready to draft your follow-ups.</p>
+        <div id="debrief-loading" class="gem-loading" style="display:none">
+          <div class="load-dots"><span></span><span></span><span></span></div>
+          <p>Gemini is thinking about your connections...</p>
+        </div>
+        <div id="debrief-cards"></div>
+        <div id="debrief-cta">
+          <input type="password" id="gemini-api-key" class="input-field" placeholder="Paste Gemini API key (optional)" />
+          <p class="key-note">Get a free key at <strong>aistudio.google.com</strong> · Demo works without one</p>
+          <button class="btn-gemini" onclick="generateDebrief()">✦ Generate my HuddleDebrief</button>
+        </div>
+      </div>
+      <div class="bottom-nav">
+        <button class="bnav" onclick="setTab(this);goTo('screen-events')"><span>🔍</span><span>Discover</span></button>
+        <button class="bnav" onclick="setTab(this);goTo('screen-calendar')"><span>📅</span><span>Calendar</span></button>
+        <button class="bnav active" onclick="setTab(this);goTo('screen-debrief')"><span>🧠</span><span>Debrief</span></button>
+        <button class="bnav" onclick="setTab(this);goTo('screen-connections')"><span>👥</span><span>People</span></button>
+      </div>
+    </div>
+
+    <!-- SCREEN 12: CONNECTIONS -->
+    <div class="screen" id="screen-connections">
+      <div class="tab-hdr">
+        <div class="tab-logo">HuddleUp</div>
+        <button class="logout-btn" onclick="logOut()">Log out</button>
+      </div>
+      <div class="screen-body">
+        <div class="invite-section">
+          <div class="invite-hdr">
+            <div class="invite-icon">🎟️</div>
+            <div>
+              <h3 class="invite-title">Invite someone</h3>
+              <p class="invite-sub">Tap a person, then pick an event</p>
+            </div>
+          </div>
+          <div class="invite-people-list" id="invite-people-list"></div>
+          <div id="invite-event-picker" class="invite-event-picker" style="display:none">
+            <p class="invite-picker-label">Which event?</p>
+            <div class="invite-event-options" id="invite-event-options"></div>
+          </div>
+          <div id="invite-sent-msg" class="invite-sent-msg" style="display:none"></div>
+          <!-- SHARE LINK -->
+          <div class="share-link-row">
+            <div class="share-link-info">
+              <div class="share-link-title">🔗 Share your HuddleUp link</div>
+              <div class="share-link-url" id="share-link-url">huddleup.app/join/zara-k</div>
+            </div>
+            <button class="share-link-btn" onclick="copyShareLink()">Copy</button>
+          </div>
+          <div id="share-link-copied" class="share-link-copied" style="display:none">✅ Link copied!</div>
+        </div>
+        <p class="conn-section-title">Friends already on HuddleUp</p>
+        <div class="friends-suggestion-list" id="friends-suggestion-list"></div>
+        <p class="conn-section-title" style="margin-top:16px">Your connections</p>
+        <div id="connections-list" class="conn-list"></div>
+      </div>
+      <div class="bottom-nav">
+        <button class="bnav" onclick="setTab(this);goTo('screen-events')"><span>🔍</span><span>Discover</span></button>
+        <button class="bnav" onclick="setTab(this);goTo('screen-calendar')"><span>📅</span><span>Calendar</span></button>
+        <button class="bnav" onclick="setTab(this);goTo('screen-debrief')"><span>🧠</span><span>Debrief</span></button>
+        <button class="bnav active" onclick="setTab(this);goTo('screen-connections')"><span>👥</span><span>People</span></button>
+      </div>
+    </div>
+
+    <!-- SCREEN 13: QUESTS -->
+    <div class="screen" id="screen-quests">
+      <div class="tab-hdr">
+        <button class="back-btn" onclick="goTo('screen-events')">← Back</button>
+        <div class="tab-logo">🎯 HuddleQuests</div>
+      </div>
+      <div class="screen-body">
+        <div class="pts-banner">
+          <div class="pts-left">
+            <div class="pts-big" id="display-points">150</div>
+            <div class="pts-lbl">HuddlePoints</div>
+          </div>
+          <div class="pts-right">
+            <div class="pts-next">Next: ☕ Free coffee at 250 pts</div>
+            <div class="pts-track"><div class="pts-prog" style="width:60%"></div></div>
+            <div class="pts-sub">100 pts to go</div>
+          </div>
+        </div>
+
+        <h3 class="sec-title">Active Quests</h3>
+        <div class="quest-list">
+          <div class="qi done"><div class="qi-ico">✅</div><div class="qi-body"><div class="qi-name">Attend your first event</div><div class="qi-pts done-pts">+50 pts earned</div></div></div>
+          <div class="qi done"><div class="qi-ico">✅</div><div class="qi-body"><div class="qi-name">Tap "Met them" on someone new</div><div class="qi-pts done-pts">+50 pts earned</div></div></div>
+          <div class="qi inprog"><div class="qi-ico">⏳</div><div class="qi-body"><div class="qi-name">Follow up within 24 hours</div><div class="qi-pts inprog-pts">+100 pts · Due tonight</div></div></div>
+          <div class="qi locked"><div class="qi-ico">🔒</div><div class="qi-body"><div class="qi-name">Go to an event with a connection</div><div class="qi-pts">+100 pts</div></div></div>
+          <div class="qi locked"><div class="qi-ico">🔒</div><div class="qi-body"><div class="qi-name">Attend a Surprise Me event</div><div class="qi-pts">+200 pts (double!)</div></div></div>
+          <div class="qi locked"><div class="qi-ico">🔒</div><div class="qi-body"><div class="qi-name">Introduce two connections to each other</div><div class="qi-pts">+150 pts</div></div></div>
+          <div class="qi locked"><div class="qi-ico">🔒</div><div class="qi-body"><div class="qi-name">Complete a HuddleList goal</div><div class="qi-pts">+300 pts</div></div></div>
+        </div>
+
+        <h3 class="sec-title">Rewards</h3>
+        <div class="reward-list">
+          <div class="ri unlocked-ri"><div class="ri-ico">🎟️</div><div class="ri-body"><div class="ri-name">Free ticket to HuddleHive event</div><div class="ri-status green-lbl">✅ Unlocked!</div></div><button class="ri-use" onclick="alert('🎉 Scan this QR code at the next HuddleHive event!')">Use</button></div>
+          <div class="ri"><div class="ri-ico">☕</div><div class="ri-body"><div class="ri-name">Free coffee at venue partner</div><div class="ri-status">250 pts · 100 to go</div></div><span class="ri-lock">🔒</span></div>
+          <div class="ri"><div class="ri-ico">👕</div><div class="ri-body"><div class="ri-name">HuddleUp merch (tote or tee)</div><div class="ri-status">500 pts · 350 to go</div></div><span class="ri-lock">🔒</span></div>
+          <div class="ri"><div class="ri-ico">🌟</div><div class="ri-body"><div class="ri-name">VIP pass to a featured event</div><div class="ri-status">1000 pts · 850 to go</div></div><span class="ri-lock">🔒</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN 15: EVENT DETAIL -->
+    <div class="screen" id="screen-event-detail">
+      <div class="screen-header">
+        <button class="back-btn-inline" onclick="goTo('screen-events')">← Back</button>
+      </div>
+      <div class="screen-body">
+        <div class="ed-hero" id="ed-hero"></div>
+        <h2 id="ed-title">Event Title</h2>
+        <p class="ed-meta" id="ed-meta"></p>
+        <div class="ed-badges" id="ed-badges"></div>
+        <p class="ed-review" id="ed-review"></p>
+        <div class="ed-conns" id="ed-conns"></div>
+        <div class="ed-actions">
+          <button class="btn-primary" id="ed-rsvp-btn" onclick="rsvpEvent()">✅ Register to attend</button>
+          <button class="btn-secondary" id="ed-invite-btn" onclick="acceptInvite()">🎟 Accept invite</button>
+        </div>
+        <div id="ed-confirmed" class="ed-confirmed" style="display:none">
+          <div class="ed-conf-icon">🎉</div>
+          <div class="ed-conf-text">You're going!</div>
+          <div class="ed-conf-pts" id="ed-conf-pts"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN 14: SURPRISE ME -->
+    <div class="screen" id="screen-surprise">
+      <div class="tab-hdr">
+        <button class="back-btn" onclick="goTo('screen-events')">← Back</button>
+        <div class="gem-pill">✦ Gemini Pick</div>
+      </div>
+      <div class="screen-body center-v">
+        <div class="surprise-top">
+          <div class="surprise-dice">🎲</div>
+          <h2>Gemini chose something for you</h2>
+        </div>
+        <div class="surprise-card" id="surprise-card"></div>
+        <div class="surprise-reason" id="surprise-reason"></div>
+        <div class="surprise-pts">🎯 +200 pts for attending a Surprise Me event!</div>
+        <button class="btn-primary" onclick="goTo('screen-events')">I'm in! RSVP →</button>
+        <button class="btn-secondary" onclick="triggerSurprise()">🎲 Try another</button>
+      </div>
+    </div>
+
+  </div><!-- /phone-screen -->
+</div><!-- /phone-frame -->
+
+<!-- OAUTH PERMISSION MODAL -->
+<div id="oauth-modal" class="oauth-overlay" style="display:none">
+  <div class="oauth-sheet">
+    <div class="oauth-header">
+      <div class="oauth-logo-circle" id="oauth-logo">♪</div>
+      <div class="oauth-header-text">
+        <div class="oauth-asking">HuddleUp wants to access</div>
+        <div class="oauth-app-name" id="oauth-name">Spotify</div>
+      </div>
+    </div>
+    <div class="oauth-divider"></div>
+    <p class="oauth-read-only">🔒 Read-only · Never posts · Disconnect anytime</p>
+    <div class="oauth-perms" id="oauth-perms"></div>
+    <div class="oauth-actions">
+      <button class="oauth-allow" id="oauth-allow-btn">Allow access</button>
+      <button class="oauth-deny" id="oauth-deny-btn">Not now</button>
+    </div>
+  </div>
+</div>
+
+<script src="data.js?v=3"></script>
+<script src="app.js?v=3"></script>
+</body>
+</html>
